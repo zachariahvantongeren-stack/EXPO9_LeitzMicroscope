@@ -8,6 +8,8 @@ class Motorconfig:
     max_speed: float = 20.0
     microstepping: int = 8
     gear_ratio: int = 10
+    travel_per_revolution: float = 1.0
+
 
 
 class steppermotor:
@@ -19,6 +21,8 @@ class steppermotor:
 
         self.position = 0.0
         self.target_position = 0.0
+
+        self.speed = 10.0
 
         self.is_homed = False
         self.is_moving = False
@@ -58,6 +62,7 @@ class steppermotor:
     # might implement an acceleration curve/ max accelaration.
     # between pictures the movement might just be linear
     
+    #method is the relative movement (moves a distance based on current position)
     def move(self, distance):
 
        target = self.target_position + distance
@@ -66,6 +71,8 @@ class steppermotor:
 
     pass
 
+
+    #method for absolute movement(moves to a specific location)
     def move_to(self, position):
 
         distance = position - self.position
@@ -82,8 +89,6 @@ class steppermotor:
     def home(self):
 
         #move towards microswitch, check state of switch, stop the motor. set position to zero
-
-
         pass
 
     def reset_position(self):
