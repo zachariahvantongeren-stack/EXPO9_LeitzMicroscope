@@ -3,8 +3,6 @@ from classes.MotorClass import steppermotor
 from classes.MicroscopeController import MicroscopeController
 from classes.MotorDriver import MotorDriver
 
-
-
 def initialize_motors():
 
     #simulated drivers for the motors

@@ -1,3 +1,5 @@
+#steppermotor driver: TB6600(TB67S109A)
+
 class MotorDriver:
 
     def move_steps(self, steps, speed):
@@ -7,4 +9,3 @@ class MotorDriver:
     def stop(self):
 
         print("motor STOPPED")
-        
