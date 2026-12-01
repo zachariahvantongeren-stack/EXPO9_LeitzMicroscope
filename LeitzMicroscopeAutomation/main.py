@@ -1,19 +1,39 @@
 from classes.MotorClass import Motorconfig
 from classes.MotorClass import steppermotor
 from classes.MicroscopeController import MicroscopeController
-from classes.MotorDriver import MotorDriver
+from classes.MotorDriver import TB6600MotorDriver
 
 def initialize_motors():
 
-    #simulated drivers for the motors
-    driver_x = MotorDriver()
-    driver_y = MotorDriver()
-    driver_z = MotorDriver()
+    # VALUES FOR MOTORCONFIGURATION ARE NOT THE REAL VALUES
 
-    #configure motors
-    x_config = Motorconfig()
-    y_config = Motorconfig()
-    z_config = Motorconfig()
+    #configure x-axis motor
+    x_config = Motorconfig(
+        steps_per_revolutions= 200,
+        microstepping= 8,
+        gear_ratio= 10,
+        travel_per_revolution= 2.0
+    )
+    #configure y-axis motor
+    y_config = Motorconfig(
+        steps_per_revolutions= 200,
+        microstepping= 8,
+        gear_ratio= 10,
+        travel_per_revolution= 2.0
+    )
+    #configure z-axis motor
+    z_config = Motorconfig(
+        steps_per_revolutions= 200,
+        microstepping= 8,
+        gear_ratio= 10,
+        travel_per_revolution= 2.0
+    )
+
+
+    #simulated drivers for the motors
+    driver_x = TB6600MotorDriver()
+    driver_y = TB6600MotorDriver()
+    driver_z = TB6600MotorDriver()
 
     #set the motors to the drivers
     x_motor = steppermotor(x_config, driver=driver_x)
@@ -62,7 +82,6 @@ def main():
     
 
 if __name__ == "__main__":
-
     main()
 
 

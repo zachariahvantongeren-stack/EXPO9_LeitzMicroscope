@@ -1,6 +1,6 @@
 #steppermotor driver: TB6600(TB67S109A)
 
-class MotorDriver:
+class TB6600MotorDriver:
 
     def move_steps(self, steps, speed):
 

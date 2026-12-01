@@ -4,11 +4,12 @@ from dataclasses import dataclass
 @dataclass
 class Motorconfig:
 
-    steps_per_revolutions: int = 200
+    steps_per_revolutions: int
+    microstepping: int 
+    gear_ratio: int 
+    travel_per_revolution: float 
+
     max_speed: float = 20.0
-    microstepping: int = 8
-    gear_ratio: int = 10
-    travel_per_revolution: float = 1.0
 
 
 
