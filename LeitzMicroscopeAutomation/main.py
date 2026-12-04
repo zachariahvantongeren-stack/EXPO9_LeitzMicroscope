@@ -1,7 +1,8 @@
 from classes.MotorClass import Motorconfig
 from classes.MotorClass import steppermotor
 from classes.MicroscopeController import MicroscopeController
-from classes.MotorDriver import TB6600MotorDriver
+from classes.MotorDriver import TB6600MotorDriver,Driverconfig
+import pigpio as pg
 
 def initialize_motors():
 
@@ -29,16 +30,33 @@ def initialize_motors():
         travel_per_revolution= 2.0
     )
 
-
     #simulated drivers for the motors
-    driver_x = TB6600MotorDriver()
-    driver_y = TB6600MotorDriver()
-    driver_z = TB6600MotorDriver()
+    x_driver_config = Driverconfig(
+        ENA_pin = 1,
+        PUL_pin = 1,
+        DIR_pin = 1
+    )
+    y_driver_config = Driverconfig(
+        ENA_pin = 1,
+        PUL_pin = 1,
+        DIR_pin = 1
+    )
+    z_driver_config = Driverconfig(
+        ENA_pin = 1,
+        PUL_pin = 1,
+        DIR_pin = 1
+    )
+
+    pi = pg.pi()
+
+    x_driver = TB6600MotorDriver(pi, x_driver_config)
+    y_driver = TB6600MotorDriver(pi, y_driver_config)
+    z_driver = TB6600MotorDriver(pi, z_driver_config)
 
     #set the motors to the drivers
-    x_motor = steppermotor(x_config, driver=driver_x)
-    y_motor = steppermotor(y_config, driver=driver_y)
-    z_motor = steppermotor(z_config, driver=driver_z)
+    x_motor = steppermotor(x_config, x_driver)
+    y_motor = steppermotor(y_config, y_driver)
+    z_motor = steppermotor(z_config, z_driver)
 
     #initialize motors
     x_motor.reset_position()

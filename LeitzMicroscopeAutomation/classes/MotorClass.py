@@ -7,7 +7,8 @@ class Motorconfig:
     steps_per_revolutions: int
     microstepping: int 
     gear_ratio: int 
-    travel_per_revolution: float 
+    travel_per_revolution: float
+    acceleration: float 
 
     max_speed: float = 20.0
 
@@ -59,9 +60,16 @@ class steppermotor:
         
         pass
 
-    #def set_accelaration(self, accelaration):
-    # might implement an acceleration curve/ max accelaration.
-    # between pictures the movement might just be linear
+    def set_accelaration(self, initialSpeed, targetSpeed):
+        accelaration = self.accelaration
+
+        if accelaration <= 0:
+            raise ValueError("accelaration must be greater than zero")
+
+        distance = (targetSpeed**2 - initialSpeed**2)/2*accelaration
+
+        return distance
+    
     
     #method is the relative movement (moves a distance based on current position)
     def move(self, distance):
