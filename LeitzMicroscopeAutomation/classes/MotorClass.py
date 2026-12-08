@@ -4,11 +4,14 @@ from dataclasses import dataclass
 @dataclass
 class Motorconfig:
 
-    steps_per_revolutions: int = 200
+    steps_per_revolutions: int
+    microstepping: int 
+    gear_ratio: int 
+    travel_per_revolution: float
+    speed: int
+    acceleration: float = 1.0
+
     max_speed: float = 20.0
-    microstepping: int = 8
-    gear_ratio: int = 10
-    travel_per_revolution: float = 1.0
 
 
 
@@ -22,7 +25,7 @@ class steppermotor:
         self.position = 0.0
         self.target_position = 0.0
 
-        self.speed = 10.0
+        self.speed = config.speed
 
         self.is_homed = False
         self.is_moving = False
@@ -58,9 +61,16 @@ class steppermotor:
         
         pass
 
-    #def set_accelaration(self, accelaration):
-    # might implement an acceleration curve/ max accelaration.
-    # between pictures the movement might just be linear
+    def set_accelaration(self, initialSpeed, targetSpeed):
+        accelaration = self.accelaration
+
+        if accelaration <= 0:
+            raise ValueError("accelaration must be greater than zero")
+
+        distance = (targetSpeed**2 - initialSpeed**2)/2*accelaration
+
+        return distance
+    
     
     #method is the relative movement (moves a distance based on current position)
     def move(self, distance):
@@ -77,7 +87,7 @@ class steppermotor:
 
         distance = position - self.position
 
-        steps = self.distance_to_steps(distance)
+        steps = round(self.distance_to_steps(distance))
 
         self.target_position = position
 
