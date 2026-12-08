@@ -8,7 +8,8 @@ class Motorconfig:
     microstepping: int 
     gear_ratio: int 
     travel_per_revolution: float
-    acceleration: float 
+    speed: int
+    acceleration: float = 1.0
 
     max_speed: float = 20.0
 
@@ -24,7 +25,7 @@ class steppermotor:
         self.position = 0.0
         self.target_position = 0.0
 
-        self.speed = 10.0
+        self.speed = config.speed
 
         self.is_homed = False
         self.is_moving = False
@@ -86,7 +87,7 @@ class steppermotor:
 
         distance = position - self.position
 
-        steps = self.distance_to_steps(distance)
+        steps = round(self.distance_to_steps(distance))
 
         self.target_position = position
 

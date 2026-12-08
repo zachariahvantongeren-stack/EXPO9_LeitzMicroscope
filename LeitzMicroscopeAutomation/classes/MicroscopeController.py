@@ -7,10 +7,14 @@ class MicroscopeController:
         self.y_motor = y_motor
         self.z_motor = z_motor
 
-    def move_xy(self,x,y):
+    def move_x(self,x):
 
         self.x_motor.move_to(x)
+
+    def move_y(self,y):
+        
         self.y_motor.move_to(y)
+        
 
     def move_z(self, z):
 
