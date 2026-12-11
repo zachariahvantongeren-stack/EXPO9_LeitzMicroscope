@@ -4,6 +4,16 @@ from dataclasses import dataclass
 @dataclass
 class Motorconfig:
 
+    """
+    Controls an individual stepper motor.
+
+    Handles:
+    - Converting movement distances into motor steps.
+    - Managing speed and acceleration settings.
+    - Tracking estimated motor position.
+    - Sending movement commands to the motor driver.
+    """
+
     steps_per_revolutions: int
     microstepping: int 
     gear_ratio: int 
@@ -16,6 +26,10 @@ class Motorconfig:
 
 
 class steppermotor:
+    
+    """
+    initializing the steppermotor class
+    """
 
     def __init__(self, config:Motorconfig, driver):
 
@@ -34,8 +48,16 @@ class steppermotor:
 
     def distance_to_steps(self, distance):
 
-        #converting steps into mm
-        # formula = Steps = S * M * G / T
+        """
+        Converts a movement distance in mm into motor steps.
+
+        Takes the motor specifications and mechanical
+        transmission into account.
+
+
+        converting steps into mm
+        formula = Steps = S * M * G / T
+        """
 
         steps_per_mili = (
 
@@ -47,6 +69,7 @@ class steppermotor:
 
     def set_speed(self, speed):
 
+        #speed cannot be negative 
         if speed < 0:
             print("speed cannot be negative")
 
@@ -91,7 +114,8 @@ class steppermotor:
 
         self.target_position = position
 
-        self.driver.move_steps(steps, self.speed) 
+        self.driver.move_steps(steps, self.speed)
+        self.position = position 
 
         pass
 
@@ -103,9 +127,10 @@ class steppermotor:
 
     def reset_position(self):
 
+        #resets the position of the motors
         self.position = 0.0
         self.target_position = 0.0
-        self.is_homed = True
+        self.is_homed = False
 
         pass
 

@@ -67,7 +67,6 @@ class TB6600MotorDriver:
             sleep(pulse_delay)
 
 
-
     def stop(self):
 
         self.pul.off()
