@@ -84,7 +84,7 @@ class steppermotor:
         
         pass
 
-    def set_accelaration(self, initialSpeed, targetSpeed):
+    def set_accelaration(self, initialSpeed, targetSpeed): #sets the accelaration of the motors
         accelaration = self.accelaration
 
         if accelaration <= 0:
